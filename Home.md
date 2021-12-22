@@ -40,26 +40,26 @@ As for the main `gameLoop()`, while obviously more complicated internally, it bo
 * Holding an internal game state:
   * when first entering the game screen, the GAME_SETUP state is put into place, which sets up the game by resetting values and drawing LCD labels
   * afterwards, we switch to the GAME_LOOP state which loops through checking if there is any update through the various game elements:
-  * updateTime(): Computes remaining time and displays it on the LCD when necessary
-  * updateScore(): Redraws score if shouldRedrawScore was toggled by another event
-  * updatePlayer(): Handles player movement by keeping track of the player's current and previous move. Computes when the player goes out of the current region bound and toggles map redrawing when necessary. Keeps track of player blinking animation.
-  * updateBombRadar(): Computes distance between player and bombs and finds the nearest bomb. If it is near enough, light up the radar. If player has stepped on bomb, make the radar LED flash intermittently for a few seconds.
-  * updateKeys(): Checks if player has stepped on any of the keys. If they have, remove the key from the game, and toggle redrawing of the map and updating of the key counter.
-  * updateBomb(): Checks if player has stepped on any bomb. If they have, remove the bomb from the game, and toggle bomb specific actions (lose a life, radar goes off)
-  * updateDoor(): Computes whether to unlock the door, when no keys are left, unlock the door to the next level.
-  * updatePowerup(): Shows bombs visible on the current map region.
+  * `updateTime()`: Computes remaining time and displays it on the LCD when necessary
+  * `updateScore()`: Redraws score if shouldRedrawScore was toggled by another event
+  * `updatePlayer()`: Handles player movement by keeping track of the player's current and previous move. Computes when the player goes out of the current region bound and toggles map redrawing when necessary. Keeps track of player blinking animation.
+  * `updateBombRadar()`: Computes distance between player and bombs and finds the nearest bomb. If it is near enough, light up the radar. If player has stepped on bomb, make the radar LED flash intermittently for a few seconds.
+  * `updateKeys()`: Checks if player has stepped on any of the keys. If they have, remove the key from the game, and toggle redrawing of the map and updating of the key counter.
+  * `updateBomb()`: Checks if player has stepped on any bomb. If they have, remove the bomb from the game, and toggle bomb specific actions (lose a life, radar goes off)
+  * `updateDoor()`: Computes whether to unlock the door, when no keys are left, unlock the door to the next level.
+  * `updatePowerup()`: Shows bombs visible on the current map region.
 
 Additionally, there are the following draw functions:
-* drawMap(): if shouldRedrawMap is toggled, clear and redraw the current map segment, otherwise do nothing
-* drawPlayer(): if shouldRedrawPlayer is toggled, redraw player and clear player from previous position, otherwise do nothing
+* `drawMap()`: if `shouldRedrawMap` is toggled, clear and redraw the current map segment, otherwise do nothing
+* `drawPlayer()`: if `shouldRedrawPlayer` is toggled, redraw player and clear player from previous position, otherwise do nothing
 
-Finally, we also checkEndConditions() to see if any of the end conditions have been satisfied (timeout, no lives), and if so, we end the game, by changing the overall system state to GAME_END.
+Finally, we also `checkEndConditions()` to see if any of the end conditions have been satisfied (timeout, no lives), and if so, we end the game, by changing the overall system state to `GAME_END`.
 
 The score is computed on-demand , that is, whenever there is an action taken that triggers a scoreable event, we trigger score calculation and update the display accordingly.
 
 ## State changing
 
-State changing is handled with interrupts in the StateChanger.h module. It's a big switch statement (you will notice that I love using switch statements - i feel they work well in this environment) which depending on the current global state (system state + other variables depending on the state) switches the global state and marks redraws to be done where necessary.
+State changing is handled with interrupts in the `StateChanger.h` module. It's a big switch statement (you will notice that I love using switch statements - i feel they work well in this environment) which depending on the current global state (system state + other variables depending on the state) switches the global state and marks redraws to be done where necessary.
 
 ! Please note: i tried to keep the interrupt function as simple logically as possible, as per Arduino design guidelines, you're only supposed to do fast operations in interrupts, so I tried to only change variable states and other operations that are done in linear time.
 
@@ -83,7 +83,7 @@ You may call it rudimentary, I call it good enough for the job, due to the small
 
 The map is sized a multiple of 4 - as the matrix is 8x8, i figured this would flow most naturally. I keep the map in memory as a simple bool 2d array, with 1 representing the walls and 0 the floor through which the player can move.
 
-The items are kept separately in arrays of Coordinates - one array for the keys, one for the bombs. Ah, yes, the Coordinate is a simple struct I created because I don't like the C++ pair. I wrote this entire game using C-style code, it'd be weird to add C++ elements like that anyway.
+The items are kept separately in arrays of `Coordinates` - one array for the keys, one for the bombs. Ah, yes, the `Coordinate` is a simple struct I created because I don't like the C++ pair. I wrote this entire game using C-style code, it'd be weird to add C++ elements like that anyway.
 
 One of the most interesting aspects to program in this project was the panning camera - or at least I thought so, until I figured out i could use a bit of arithmetics to get the job done.
 
@@ -108,4 +108,6 @@ Overall, I think i made the right call going for the 2d bitmap route.
 
 ## Conclusions
 
-Don't write your technical docs in the github wiki panel - i just spent an hour applying forencsics techniques to my Firefox cache in order to recover this page. I succeeded, but still.
+* I enjoyed making this game - the most challenging aspect was actually being flexible and adapting to the restrictions of the hardware.
+* I believe that _polish_ is subjective - this is my vision of how the final version of the game should look. I found it enjoyable to see other people's versions through these projects.
+* Don't write your technical docs in the github wiki panel - i just spent an hour applying forencsics techniques to my Firefox cache in order to recover this page. I succeeded, but still. 
