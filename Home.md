@@ -1,1 +1,1 @@
-Welcome to the Cave-Run wiki!
+Welcome to the Cave-Run wiki
