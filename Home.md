@@ -1,3 +1,5 @@
+![Cave Run Docs](https://github.com/mehanix/Cave-Run/blob/main/assets/docs-header.png)
+
 Welcome to the Cave Run technical overview!
 
 ## Architecture
